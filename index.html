@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesantren Ar-Riyadh Palembang</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+            inter: ['Inter', 'sans-serif']
+          },
+          colors: {
+            primarygreen: '#007800'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts (Montserrat & Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    /* More visible, vibrant, and glowing blobs for light mode */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #f7fafc 0%, #e3f7f7 33%, #e8f0ff 66%, #f7fafc 100%);
+      background-size: 250% 250%;
+      animation: bgmove 20s ease-in-out infinite;
+      transition: background 0.5s;
+    }
+    body.dark {
+      background: linear-gradient(120deg, #14532d 0%, #0369a1 100%);
+      background-size: 200% 200%;
+      animation: bgmove-dark 18s ease-in-out infinite;
+    }
+    @keyframes bgmove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    @keyframes bgmove-dark {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Super vibrant, glowing blobs for light mode */
+    .bg-blob {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.8;
+      mix-blend-mode: screen;
+      filter: blur(32px) brightness(1.5) drop-shadow(0 0 100px #fff);
+      box-shadow: 0 0 120px 60px #fff, 0 0 60px 20px #fffde4;
+      animation: blobmove 13s ease-in-out infinite alternate;
+      transition: opacity 0.5s;
+    }
+    .bg-blob1 {
+      left: 2vw; top: 7vh; width: 400px; height: 400px;
+      background: radial-gradient(ellipse at center, #fffde4 0%, #ffe7be 80%, #fff 100%);
+      animation-delay: 0s; animation-duration: 17s;
+      box-shadow: 0 0 160px 50px #ffe7be, 0 0 100px 40px #fffde4;
+    }
+    .bg-blob2 {
+      left: 68vw; top: 52vh; width: 500px; height: 500px;
+      background: radial-gradient(ellipse at center, #b2ebf2 0%, #03a9f4 70%, #e0f7fa 100%);
+      animation-delay: 3s; animation-duration: 18s;
+      box-shadow: 0 0 160px 50px #03a9f4, 0 0 100px 40px #e0f7fa;
+    }
+    .bg-blob3 {
+      left: 56vw; top: 8vh; width: 370px; height: 370px;
+      background: radial-gradient(ellipse at center, #ffdbe6 0%, #ff80ab 80%, #fff 100%);
+      animation-delay: 7s; animation-duration: 19s;
+      box-shadow: 0 0 160px 50px #ff80ab, 0 0 100px 40px #ffdbe6;
+    }
+    .bg-blob4 {
+      left: 19vw; top: 75vh; width: 400px; height: 400px;
+      background: radial-gradient(ellipse at center, #e2ffe8 0%, #00e676 80%, #fff 100%);
+      animation-delay: 10s; animation-duration: 18s;
+      box-shadow: 0 0 160px 50px #00e676, 0 0 100px 40px #e2ffe8;
+    }
+    .bg-blob5 {
+      left: 48vw; top: 33vh; width: 350px; height: 350px;
+      background: radial-gradient(ellipse at center, #e0e7ef 0%, #b2ebf2 80%, #fff 100%);
+      animation-delay: 5s; animation-duration: 15s;
+      box-shadow: 0 0 160px 50px #b2ebf2, 0 0 100px 40px #e0e7ef;
+    }
+    .bg-blob6 {
+      left: 87vw; top: 13vh; width: 300px; height: 300px;
+      background: radial-gradient(ellipse at center, #d1c4e9 0%, #7c4dff 80%, #fff 100%);
+      animation-delay: 8s; animation-duration: 17s;
+      box-shadow: 0 0 160px 50px #7c4dff, 0 0 100px 40px #d1c4e9;
+    }
+    .bg-blob7 {
+      left: 30vw; top: 15vh; width: 250px; height: 250px;
+      background: radial-gradient(ellipse at center, #fff59d 0%, #ffd600 80%, #fff 100%);
+      animation-delay: 4s; animation-duration: 15s;
+      box-shadow: 0 0 160px 50px #ffd600, 0 0 100px 40px #fff59d;
+    }
+    .bg-blob8 {
+      left: 83vw; top: 82vh; width: 210px; height: 210px;
+      background: radial-gradient(ellipse at center, #80deea 0%, #00bcd4 80%, #fff 100%);
+      animation-delay: 11s; animation-duration: 15s;
+      box-shadow: 0 0 160px 50px #00bcd4, 0 0 100px 40px #80deea;
+    }
+    .bg-blob9 {
+      left: 57vw; top: 84vh; width: 260px; height: 260px;
+      background: radial-gradient(ellipse at center, #fae1ff 0%, #d500f9 80%, #fff 100%);
+      animation-delay: 6s; animation-duration: 18s;
+      box-shadow: 0 0 160px 50px #d500f9, 0 0 100px 40px #fae1ff;
+    }
+    @keyframes blobmove {
+      0% {transform: translateY(0) scale(1);}
+      18% {transform: translateY(-80px) scale(1.25);}
+      33% {transform: translateY(-160px) scale(1.35);}
+      66% {transform: translateY(160px) scale(1);}
+      90% {transform: translateY(-40px) scale(1.08);}
+      100% {transform: translateY(0) scale(1);}
+    }
+    @media (max-width: 900px) {
+      .bg-blob {display: none;}
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-primarygreen font-inter transition-colors duration-500">
+  <!-- Super vibrant, glowing background blobs (only desktop for comfort) -->
+  <div class="bg-blob bg-blob1"></div>
+  <div class="bg-blob bg-blob2"></div>
+  <div class="bg-blob bg-blob3"></div>
+  <div class="bg-blob bg-blob4"></div>
+  <div class="bg-blob bg-blob5"></div>
+  <div class="bg-blob bg-blob6"></div>
+  <div class="bg-blob bg-blob7"></div>
+  <div class="bg-blob bg-blob8"></div>
+  <div class="bg-blob bg-blob9"></div>
+  <!-- Mode Toggle -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="toggle-mode" class="w-12 h-12 flex items-center justify-center rounded-full bg-white/40 dark:bg-white/70 backdrop-blur-md shadow-lg border border-white/20 dark:border-white/50 transition-colors">
+      <i id="icon-mode" class="ph ph-moon text-[#037902] dark:text-primarygreen text-2xl"></i>
+    </button>
+  </div>
+  <!-- Navbar -->
+  <header class="fixed w-full z-40 backdrop-blur-md bg-white/80 dark:bg-primarygreen/90 shadow-lg">
+    <nav class="container mx-auto flex justify-between items-center py-3 px-4">
+      <div class="flex items-center gap-2">
+        <img src="logo-arriyadh.png" alt="Logo Ar-Riyadh" class="h-10 w-10 object-contain rounded-xl bg-white/80 p-1 shadow" />
+        <span class="font-bold text-[#037902] dark:text-white text-xl tracking-wide">Ar-Riyadh</span>
+      </div>
+      <ul class="flex gap-2 md:gap-6 font-medium">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#pendaftaran" class="nav-link">Pendaftaran</a></li>
+        <li><a href="#biografi" class="nav-link">Biografi</a></li>
+        <li><a href="#dokumentasi" class="nav-link">Dokumentasi</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-20">
+    <!-- Hero / Home -->
+    <section id="home" class="fade-section relative flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] bg-transparent overflow-hidden">
+      <!-- Foto landscape tetap proporsional -->
+      <img src="arriyadh-landscape.jpg" alt="Gedung Pesantren Ar-Riyadh" class="absolute inset-0 w-full h-full object-cover object-center z-0"/>
+      <div class="relative z-10 flex flex-col items-center justify-center w-full h-full">
+
+        <!-- Glass 1: Logo Arab & Judul -->
+        <div class="glassmorphism flex flex-col items-center mb-6 px-6 py-5 max-w-2xl w-full rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
+          <img src="logo-arab-arriyadh.png" alt="Logo Arab Pesantren Ar-Riyadh Palembang" class="max-w-xs w-full mx-auto mb-2" />
+          <h1 class="text-2xl md:text-4xl font-montserrat font-bold text-[#037902] dark:text-white uppercase tracking-wider text-center md:mt-2">PESANTREN AR-RIYADH PALEMBANG</h1>
+        </div>
+
+        <!-- Glass 2: Biografi Singkat -->
+        <div class="glassmorphism mt-2 px-6 py-8 w-full max-w-5xl md:px-16 rounded-[2.5rem] md:rounded-[4rem] shadow-2xl text-center md:text-justify">
+          <div class="text-gray-700 dark:text-white text-base md:text-lg leading-relaxed text-justify">
+            <p class="mb-4 indent-8">
+              Pesantren Ar-Riyadh adalah salah satu Pondok Pesantren yang berada di tengah kota Palembang. Ponpes Arriyadh didirikan oleh Habib Abdurrahman bin Abdullah Al-Habsyi pada tahun 1973. Ponpes Ar-Riyadh adalah salah satu Ponpes tertua di kota Palembang sehingga keberadaan ponpes Ar-Riyadh sudah tidak asing lagi di tengah-tengah masyarakat kota Palembang. Pembangunan Pesantren Ar-Riyadh juga mendapatkan bantuan dari kerajaan Arab Saudi melalui Menteri Agama Republik Indonesia.
+            </p>
+            <p class="mb-4 indent-8">
+              Penamaan Ponpes Ar-Riyadh diambil dari salah satu Hadist Rasulullah S.A.W:
+              <br><br>
+              <span dir="rtl" class="block text-lg md:text-xl text-[#037902] dark:text-white font-semibold mb-2 text-center">
+                اِذَا مَرَرْتُمْ بِرِيَاضِ الْجَنَّةِ فَارْتَعُوْا ,قَالُوْا يَا رَسُوْلَ اللَّهِ ,وَمَارِيَاضُ الْجَنَّةِ؟ قَالَ مَجَالِسُ الْعِلْمِ. وَفي الرِّوِايِة مَجَالِسُ الذِّكر
+              </span>
+              <br>
+              Nabi Muhammad ﷺ bersabda: Ketika kalian melewati taman-taman surga, maka singgahlah. Sahabat bertanya: Wahai Rasulullah, apa taman-taman surga itu? Rasulullah menjawab: taman-taman surga itu adalah majelis-majelis ilmu, dan di dalam riwayat lain: majelis-majelis zikir.
+            </p>
+            <p class="mb-4 indent-8">
+              Pendidikan di Pesantren Ar-Riyadh diberikan berdasarkan kurikulum Departemen Agama yang dipadukan dengan kurikulum internal Pondok Pesantren Ar-Riyadh. Gabungan dua kurikulum ini bertujuan untuk mencetak pelajar yang seimbang, baik dalam aspek keagamaan maupun pengetahuan umum. Selain pendidikan formal, Ponpes Ar-Riyadh juga memiliki berbagai kegiatan ekstrakurikuler, salah satunya adalah Dakwah Islamiyyah. Melalui kegiatan ini, para santri dibina untuk memiliki jiwa dakwah yang kuat. Maka tak heran, Pesantren Ar-Riyadh Palembang dikenal dengan julukan “Pesantren Dakwah” karena telah banyak melahirkan alumni yang berkualitas dan menjadi pendakwah hebat di berbagai daerah.
+            </p>
+            <p class="mb-4 indent-8">
+              Santri-santri yang menuntut ilmu di Pesantren Ar-Riyadh tidak hanya berasal dari Kota Palembang, tetapi juga dari berbagai kota di luar Palembang seperti Jambi, Bangka, Bengkulu, dan lainnya. Bahkan, terdapat pula santri yang berasal dari luar provinsi, seperti dari Aceh dan Riau, serta beberapa santri yang datang dari luar negeri, seperti Malaysia dan Singapura. Hal ini menunjukkan bahwa Pesantren Ar-Riyadh memiliki daya tarik tersendiri dalam dunia pendidikan Islam, baik di tingkat nasional maupun internasional.
+            </p>
+            <p class="mb-4 indent-8">
+              Dalam rangka menunjang proses belajar-mengajar yang relevan dengan perkembangan zaman, Pesantren Ar-Riyadh juga memfasilitasi para santri dengan Lab Komputer yang dilengkapi perangkat-perangkat teknologi modern. Laboratorium ini menjadi wadah bagi para santri untuk mempelajari keterampilan digital, agar mereka tidak tertinggal dalam menghadapi era globalisasi yang serba canggih. Dengan demikian, para santri tidak hanya mendalami ilmu agama, tetapi juga mampu menguasai teknologi informasi dan komunikasi secara proporsional.
+            </p>
+            <p class="mb-4 indent-8">
+              Pesantren Ar-Riyadh didirikan oleh Al-Habib Abdurrahman bin Abdullah Al-Habsyi. Kepemimpinan pesantren ini pertama kali dipegang oleh Al-Ustadz Al-Habib Ahmad bin Abdullah Al-Habsyi selama 21 tahun, dari tahun 1973 hingga 1994. Selanjutnya, estafet kepemimpinan dilanjutkan oleh Al-Ustadz Al-Habib Alwi bin Abdullah Al-Habsyi selama 5 tahun, dari 1994 hingga 1999. Setelah itu, kepemimpinan diserahkan kepada Al-Habib Al-Ustadz Muhammad bin Abdullah Al-Habsyi yang memimpin selama 9 tahun, dari tahun 1999 hingga 2008. Sejak tahun 2008 hingga saat ini, Pesantren Ar-Riyadh dipimpin oleh Abuya Al-Habib Hamid bin Umar Al-Habsyi sebagai mudir keempat.
+            </p>
+            <p class="indent-8">
+              Dengan fondasi kuat yang dibangun oleh para pendiri dan penerusnya, Pesantren Ar-Riyadh terus berkembang menjadi lembaga pendidikan Islam yang unggul, berwawasan luas, dan berorientasi pada pembentukan karakter serta kecakapan santri dalam menghadapi tantangan zaman.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-white/80 via-white/30 to-transparent dark:from-primarygreen/95 dark:via-primarygreen/60 dark:to-transparent z-10"></div>
+    </section>
+
+    <!-- Section: BIOGRAFI -->
+    <section id="biografi" class="fade-section py-20 bg-white/80 dark:bg-primarygreen/90">
+      <div class="container mx-auto px-4">
+        <div class="glassmorphism max-w-6xl mx-auto p-8 md:p-14 rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
+          <h2 class="text-3xl font-bold text-[#037902] dark:text-white mb-8 text-center uppercase font-montserrat tracking-wider">Biografi Pendiri & Para Mudir</h2>
+          <div class="grid md:grid-cols-2 gap-10 items-start">
+            <!-- Pendiri -->
+            <div>
+              <h3 class="text-2xl font-bold text-[#037902] dark:text-white mb-4 font-montserrat">Muassis / Pendiri</h3>
+              <div class="flex flex-col items-center mb-4">
+                <img src="pendiri.jpg" alt="Al-habib As-Sayyid Abdurrahman bin Abdullah Al-Habsyi" class="rounded-full w-40 h-40 object-cover shadow-lg border-4 border-[#037902] dark:border-white mb-3 bg-white dark:bg-primarygreen" />
+                <div class="font-semibold text-lg text-gray-800 dark:text-white text-center">
+                  Al-habib As-Sayyid Al-Barakah <br> Abdurrahman bin Abdullah Al-Habsyi
+                </div>
+              </div>
+              <div class="text-gray-700 dark:text-white text-justify leading-relaxed" style="text-indent: 2em;">
+                Di tepi Sungai Musi yang tenang, tepatnya di Kampung 13 Ulu, Palembang, lahirlah seorang anak yang kelak menjadi pelita bagi banyak jiwa, Habib Abdurrahman Al-Habsyi, putra dari pasangan mulia Habib Abdullah bin Aqil Al-Habsyi dan Hababah Zainah binti Muhammad Al-Haddad. Tahun 1310 H / 1890 M menjadi saksi hadirnya sosok yang akan mewarisi mata air ilmu, akhlak, dan cahaya dakwah.
+                <br><br>
+                Takdir membawanya kehilangan ayah di usia belia. Namun, justru dalam duka itulah tumbuh kekuatan: kasih sayang ibunda dan bimbingan saudara-saudara memupuk Habib Abdurrahman dalam lingkungan yang sarat nuansa religius. Ketika anak-anak lain masih belajar menyebut huruf, Habib Abdurrahman kecil telah duduk bersimpuh membaca ayat-ayat suci Al-Qur’an, dibimbing oleh para guru terbaik kala itu, Habib Muhammad bin Hasyim bin Thohir dan Abdul Manaf Al-Qari.
+                <br><br>
+                Memasuki usia sepuluh tahun, satu keputusan besar mengubah arah hidup beliau. Atas anjuran sang kakek, Habib Ali bin Abdurrahman Al-Munawar, beliau dikirim jauh ke negeri leluhur: Hadramaut, Yaman. Beliau tidak sendiri; beliau berangkat bersama sekelompok pemuda berbakat lainnya, diantar oleh Habib Idrus bin Hasan Al-Habsyi. Mereka adalah putra-putra pilihan yang akan ditempa menjadi pewaris ilmu dan hikmah: Habib Aqil bin Ali Al-Munawar, Habib Umar bin Abdullah Assegaf, Habib Ahmad bin Hasan Al-Habsyi, Habib Muhammad bin Ahmad Shahab, dan Habib Muhammad bin Hamid Al-Hamid.
+                <br><br>
+                Di Hadramaut, takdir mempertemukan beliau dengan sosok agung nan bersinar, Habib Ali bin Muhammad Al-Habsyi, seorang waliyullah sekaligus penulis kitab maulid terkenal Simthuddurar. Di Rubath Seiwun, pesantren yang diasuh langsung oleh Habib Ali, Habib Abdurrahman tidak hanya menimba ilmu, tetapi juga meminum teladan adab dari mata airnya yang jernih. Beliau tinggal di kediaman gurunya, dan setiap hari mengabdi dengan penuh cinta. Bahkan, Habib Ali memercayai beliau sedemikian rupa, hingga mengizinkan beliau memakai kamar mandi pribadi milik sang guru, suatu kemuliaan yang tidak diberikan kepada sembarang murid.
+                <br><br>
+                Habib Abdurrahman adalah santri yang tidak hanya belajar dengan akal, tetapi juga dengan jiwa. Beliau menyiapkan handuk untuk gurunya setiap kali hendak mandi, lalu menyambutnya kembali usai digunakan. Semua itu beliau lakukan dengan hati yang tunduk dan penuh adab. Tak heran, Habib Ali selalu mendoakan beliau setiap hari.
+                <br><br>
+                Selain dari Habib Ali, beliau juga berguru kepada ulama besar lainnya, seperti Habib Ahmad bin Hasan Al-Atthos. Di Rubath itu pula, beliau belajar bersama putra-putra Habib Ali—Habib Abdullah, Habib Muhammad, dan Habib Alwi, dan menjalin persaudaraan ilmu dengan rekan-rekan sejatinya, yang kelak menjadi ulama besar di zamannya.
+                <br><br>
+                Empat tahun berlalu di Hadramaut. Dengan izin sang kakek sekaligus guru, Habib Muhammad bin Abdurrahman Al-Munawar, beliau kembali ke tanah kelahiran: Palembang. Di kota ini, beliau total dalam khidmah kepada gurunya, menyebarkan ilmu dan memelihara nilai-nilai luhur yang diperoleh dari negeri para wali.
+                <br><br>
+                Lima tahun kemudian, arahan baru datang dari sang guru: kali ini untuk melanjutkan pengembaraan ilmu ke Betawi (Jakarta).
+                <br><br>
+                Di sela kesibukan membantu usaha keluarga mengelola perdagangan kayu besi, beras, dan karet milik sang kakek Habib Abdurrahman tetap istiqamah mengajar. Di madrasah-madrasah, beliau menjadi suluh ilmu, terutama dalam bidang bahasa Arab yang dikuasai secara mendalam.
+                <br><br>
+                Tak hanya mengajar, beliau juga membina relasi dengan ulama internasional seperti Syekh Muhammad Abduh dan Syekh Rasyid Ridha dari Mesir, serta mengikuti pemikiran-pemikiran progresif mereka. Di luar itu, beliau juga menguasai berbagai bahasa asing: Arab, Inggris, Belanda, hingga Persia, sebuah kecakapan yang memperluas wawasan dakwah beliau.
+                <br><br>
+                Pendidikan bagi beliau bukan sekadar kewajiban, melainkan amanah. Beliau mendidik anak dan cucu beliau sendiri, mempersiapkan mereka untuk meneruskan estafet dakwah Baginda Nabi ﷺ. Beberapa di antaranya beliau kirim ke pondok-pondok ternama di Jawa, seperti Ma’hadul Islami (Pekalongan), Darun Nasyi’in (Lawang), dan Darul Hadits (Malang). Bahkan ada pula yang beliau kirim menuntut ilmu hingga ke Tanah Suci, Makkah.
+                <br><br>
+                Cita-cita mulia beliau adalah mendirikan sebuah pondok pesantren yang menjadi pusat pendidikan dan dakwah. Mimpi itu terwujud pada tahun 1973, saat beliau berhasil meresmikan Pondok Pesantren Ar-Riyadh, sebuah lembaga pendidikan yang beliau bangun dengan hasil kerja keras dan biaya dari jerih payah beliau sendiri.
+                <br><br>
+                Setelah cita-cita beliau terwujud, berangkatlah beliau menunaikan ibadah Haji dan menetap di Tanah Suci selama 2 tahun. Beliaupun Wafat pada Selasa, 29 Rabi'ul Awwal 1401 H / 1984 M, dalam usia 94 Tahun.
+              </div>
+            </div>
+            <!-- Mudir -->
+            <div>
+              <h3 class="text-2xl font-bold text-[#037902] dark:text-white mb-4 font-montserrat">Mudir Pesantren</h3>
+              <div class="space-y-7">
+                <!-- Mudir 1 -->
+                <div class="flex items-center gap-4">
+                  <img src="mudir1.jpg" alt="Al-Ustadz Al-Habib Ahmad bin Abdullah Al-Habsyi" class="rounded-full w-20 h-20 object-cover shadow border-2 border-[#037902] dark:border-white bg-white dark:bg-primarygreen" />
+                  <div>
+                    <div class="font-semibold text-gray-700 dark:text-white">Mudir Pertama</div>
+                    <div class="text-sm text-gray-700 dark:text-white font-medium">Al-Ustadz Al-Habib Ahmad bin Abdullah Al-Habsyi<br>
+                    <span class="italic">1973–1994 (21 tahun)</span></div>
+                  </div>
+                </div>
+                <!-- Mudir 2 -->
+                <div class="flex items-center gap-4">
+                  <img src="mudir2.jpg" alt="Al-Ustadz Al-Habib Alwi bin Abdullah Al-Habsyi" class="rounded-full w-20 h-20 object-cover shadow border-2 border-[#037902] dark:border-white bg-white dark:bg-primarygreen" />
+                  <div>
+                    <div class="font-semibold text-gray-700 dark:text-white">Mudir Kedua</div>
+                    <div class="text-sm text-gray-700 dark:text-white font-medium">Al-Ustadz Al-Habib Alwi bin Abdullah Al-Habsyi<br>
+                    <span class="italic">1994–1999 (5 tahun)</span></div>
+                  </div>
+                </div>
+                <!-- Mudir 3 -->
+                <div class="flex items-center gap-4">
+                  <img src="mudir3.jpg" alt="Al-Habib Al-Ustadz Muhammad bin Abdullah Al-Habsyi" class="rounded-full w-20 h-20 object-cover shadow border-2 border-[#037902] dark:border-white bg-white dark:bg-primarygreen" />
+                  <div>
+                    <div class="font-semibold text-gray-700 dark:text-white">Mudir Ketiga</div>
+                    <div class="text-sm text-gray-700 dark:text-white font-medium">Al-Habib Al-Ustadz Muhammad bin Abdullah Al-Habsyi<br>
+                    <span class="italic">1999–2008 (9 tahun)</span></div>
+                  </div>
+                </div>
+                <!-- Mudir 4 -->
+                <div class="flex items-center gap-4">
+                  <img src="mudir4.jpg" alt="Abuya Al-Habib Hamid bin Umar Al-Habsyi" class="rounded-full w-20 h-20 object-cover shadow border-2 border-[#037902] dark:border-white bg-white dark:bg-primarygreen" />
+                  <div>
+                    <div class="font-semibold text-gray-700 dark:text-white">Mudir Keempat (sekarang)</div>
+                    <div class="text-sm text-gray-700 dark:text-white font-medium">Abuya Al-Habib Hamid bin Umar Al-Habsyi<br>
+                    <span class="italic">2008–sekarang</span></div>
+                    <div class="text-xs mt-1 text-gray-700 dark:text-white">
+                      Seorang ulama yang memiliki sanad keilmuan yang kuat, murid langsung dari As-Sayyid Abuya Muhammad bin Alawi Al-Maliki Al-Hasani di Mekkah, dikenal dengan keluasan ilmu dan peran dakwahnya. Sejak 2008 sampai sekarang, memimpin Ar-Riyadh meneruskan estafet keilmuan dan dakwah.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Section: Dokumentasi Tautan Tahun Ajaran -->
+<section id="dokumentasi" class="fade-section py-20 bg-white/90 dark:bg-primarygreen/95">
+  <div class="container mx-auto px-4">
+    <div class="glassmorphism max-w-6xl mx-auto p-8 md:p-14 rounded-[2.5rem] md:rounded-[4rem] shadow-2xl">
+      <h2 class="text-3xl font-bold text-[#037902] dark:text-white mb-8 text-center uppercase font-montserrat tracking-wider">Dokumentasi Pesantren</h2>
+      <!-- Tombol Tahun Ajaran (Link ke Website Dokumentasi Lain) -->
+      <div class="flex flex-wrap justify-center gap-4 mb-8">
+        <a href="https://galerisantri-ar-19-20.netlify.app/
+        " target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2019/2020
+        </a>
+        <a href="https://docs-arriyadh2021.example.com" target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2020/2021
+        </a>
+        <a href="https://docs-arriyadh2122.example.com" target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2021/2022
+        </a>
+        <a href="https://docs-arriyadh2324.example.com" target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2023/2024
+        </a>
+        <a href="https://docs-arriyadh2425.example.com" target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2024/2025
+        </a>
+        <a href="https://docs-arriyadh2526.example.com" target="_blank" rel="noopener" class="tahun-btn bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-3 rounded-2xl font-bold shadow transition hover:scale-105 focus:outline-none">
+          2025/2026
+        </a>
+      </div>
+      <div class="text-center text-gray-500 dark:text-white mt-8">
+        Klik salah satu tahun ajaran untuk melihat kumpulan foto & video lengkap yang dikelompokkan berdasarkan acara dan kegiatan di website dokumentasi terpisah.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ... -->
+    <!-- Section: Pendaftaran -->
+<section id="pendaftaran" class="fade-section py-20 bg-white/60 dark:bg-primarygreen/80">
+  <div class="container mx-auto px-4">
+    <div class="glassmorphism max-w-lg mx-auto p-8 rounded-2xl">
+      <h2 class="text-2xl font-bold text-[#037902] dark:text-white mb-4">Formulir Pendaftaran Santri Baru</h2>
+      <!-- GUNAKAN endpoint Formspree milikmu, ini contoh demo -->
+      <form id="form-daftar" action="https://formspree.io/f/xanbkrne" method="POST" class="grid gap-4">
+        <input type="text" name="nama" required placeholder="Nama Lengkap"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base"/>
+        <div class="flex gap-2">
+          <input type="text" name="tempat_lahir" required placeholder="Tempat Lahir"
+            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base flex-1"/>
+          <input type="date" name="tanggal_lahir" required
+            class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base flex-1"/>
+        </div>
+        <input type="text" name="alamat" required placeholder="Alamat"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base"/>
+        <input type="tel" name="nohp" required placeholder="Nomor HP"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base"/>
+        <input type="email" name="email" required placeholder="Email"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base"/>
+        <select name="program" required
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-white bg-white/70 dark:bg-primarygreen/80 outline-none shadow-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-[#037902] focus:border-[#037902] transition text-base">
+          <option value="">Pilih Program</option>
+          <option value="MTs">MTs</option>
+          <option value="MA">MA</option>
+        </select>
+        <button type="submit" class="bg-[#037902] dark:bg-white text-white dark:text-primarygreen px-6 py-2 rounded-lg font-semibold shadow transition">Kirim</button>
+        <p id="form-msg" class="text-sm mt-2 text-center"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+    <!-- Section: Kontak (paling bawah) -->
+    <section id="kontak" class="fade-section py-20 bg-white/95 dark:bg-primarygreen">
+      <div class="container mx-auto px-4">
+        <div class="glassmorphism max-w-3xl mx-auto p-8 md:p-14 rounded-[2.5rem] md:rounded-[4rem] shadow-2xl text-center">
+          <h2 class="text-3xl font-bold text-[#037902] dark:text-white mb-8 uppercase font-montserrat tracking-wider">Kontak Pesantren</h2>
+          <div class="flex flex-col gap-3 text-gray-700 dark:text-white text-lg">
+            <div>
+              <span class="font-semibold">Nomor Kantor:</span>
+              <a href="tel:+62711517242" class="text-[#037902] dark:text-white hover:underline">0711-517242</a>
+            </div>
+            <div>
+              <span class="font-semibold">Pengurus Pondok (Ust. M. Fathur Rohman):</span>
+              <a href="https://wa.me/6281279422014" target="_blank" class="text-[#037902] dark:text-white hover:underline">+62 812-7942-2014</a>
+            </div>
+            <div class="mt-6">
+              <span class="font-semibold">Alamat:</span>
+              Jl. KH. Azhari, 13 Ulu, Kec. Seberang Ulu II, Kota Palembang, Sumatera Selatan 30263
+            </div>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-2xl font-bold text-[#037902] dark:text-white mb-3 uppercase tracking-wide">Media Sosial</h3>
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+              <a href="https://www.instagram.com/ponpes__arriyadh" target="_blank" class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#037902] dark:bg-white text-white dark:text-primarygreen font-semibold shadow hover:bg-[#025d02] dark:hover:bg-gray-200 transition">
+                <i class="ph ph-instagram-logo text-2xl"></i>
+                Instagram: @ponpes__arriyadh
+              </a>
+              <a href="https://www.youtube.com/channel/UC2MDeUlExwPRXB0HAh8so6w?sub_confirmation=1" target="_blank" class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#037902] dark:bg-white text-white dark:text-primarygreen font-semibold shadow hover:bg-[#025d02] dark:hover:bg-gray-200 transition">
+                <i class="ph ph-youtube-logo text-2xl"></i>
+                YouTube: Pesantren Ar-Riyadh
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- ...footer dan script tetap... -->
+  <footer class="py-4 text-center text-xs text-gray-500 dark:text-white bg-white/40 dark:bg-primarygreen/80 glassmorphism">
+    &copy; 2025 Pesantren Ar-Riyadh Palembang. All rights reserved.
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
